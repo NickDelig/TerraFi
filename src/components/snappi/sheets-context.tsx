@@ -5,5 +5,9 @@ export interface SheetsApi {
   openPay: (merchantId?: string) => void;
   openDemo: () => void;
 }
-export const SheetsContext = createContext<SheetsApi>({ openTx: () => {}, openPay: () => {}, openDemo: () => {} });
+export const SheetsContext = createContext<SheetsApi>({
+  openTx: () => {},
+  openPay: () => {},
+  openDemo: () => {},
+});
 export const useSheets = () => useContext(SheetsContext);

@@ -8,36 +8,14 @@ import {
   type Transaction,
 } from "./data";
 
-/*
- * Transparent demo algorithm:
- *   personal score = 10 × (Σ merchantESG × amount) / (Σ amount)
- * A 6‑month history window (HISTORY_WEIGHT euros at HISTORY_AVG ESG) is blended in
- * so single purchases move the score gradually.
- */
-const HISTORY_WEIGHT = 500;
-const TARGET_INITIAL_SCORE = 742;
-
-const sums = (txs: Transaction[]) =>
-  txs.reduce(
-    (acc, t) => {
-      acc.w += t.amount;
-      acc.ws += t.amount * merchantById(t.merchantId).esg;
-      return acc;
-    },
-    { w: 0, ws: 0 },
-  );
-
-const init = sums(INITIAL_TRANSACTIONS);
-const HISTORY_AVG = ((TARGET_INITIAL_SCORE / 10) * (HISTORY_WEIGHT + init.w) - init.ws) / HISTORY_WEIGHT;
-
-export function computeScore(txs: Transaction[]) {
-  const s = sums(txs);
-  const raw = (10 * (HISTORY_AVG * HISTORY_WEIGHT + s.ws)) / (HISTORY_WEIGHT + s.w);
-  return Math.max(0, Math.min(1000, Math.round(raw)));
-}
+import { computeScore, DEMO_DATE, demoDateAfter } from "./scoring";
+export { computeScore };
 
 const INITIAL_SNAPPIES = 1284;
-const initEarned = INITIAL_TRANSACTIONS.reduce((a, t) => a + snappiesFor(t.amount, merchantById(t.merchantId).esg), 0);
+const initEarned = INITIAL_TRANSACTIONS.reduce(
+  (a, t) => a + snappiesFor(t.amount, merchantById(t.merchantId).esg),
+  0,
+);
 const SNAPPIE_BASE = INITIAL_SNAPPIES - initEarned;
 
 export interface EarnEvent {
@@ -78,7 +56,10 @@ export function SnappiProvider({ children }: { children: ReactNode }) {
     const score = computeScore(transactions);
     const tier = tierFor(score);
     const nextTier = TIERS[TIERS.indexOf(tier) + 1];
-    const earned = transactions.reduce((a, t) => a + snappiesFor(t.amount, merchantById(t.merchantId).esg), 0);
+    const earned = transactions.reduce(
+      (a, t) => a + snappiesFor(t.amount, merchantById(t.merchantId).esg),
+      0,
+    );
     const newEarned = earned - initEarned;
     const newSpend = transactions.filter((t) => t.isNew).reduce((a, t) => a + t.amount, 0);
     return {
@@ -89,14 +70,25 @@ export function SnappiProvider({ children }: { children: ReactNode }) {
       snappies: SNAPPIE_BASE + earned - spent,
       monthlySnappies: 86 + newEarned,
       lifetimeSnappies: 3742 + newEarned,
-      monthDelta: 38 + (score - TARGET_INITIAL_SCORE),
+      monthDelta: score - computeScore(transactions, demoDateAfter(-30)),
       paymentsBalance: 2165.16 - newSpend,
       redeemed,
       lastEarn,
       previewPurchase: (merchantId, amount) => ({
         snappies: snappiesFor(amount, merchantById(merchantId).esg),
         esgDelta:
-          computeScore([...transactions, { id: "p", merchantId, amount, date: "", method: "" }]) - score,
+          computeScore([
+            ...transactions,
+            {
+              id: "p",
+              merchantId,
+              amount,
+              date: "Just now",
+              occurredOn: DEMO_DATE,
+              method: "",
+              isNew: true,
+            },
+          ]) - score,
       }),
       addPurchase: () => ({ key: 0, snappies: 0, esgDelta: 0, merchant: "", amount: 0 }),
       redeem: () => false,
@@ -106,7 +98,17 @@ export function SnappiProvider({ children }: { children: ReactNode }) {
 
   const addPurchase = useCallback(
     (merchantId: string, amount: number, method = "Snappi Mastercard •• 8158") => {
-      const tx: Transaction = { id: "n" + Date.now(), merchantId, amount, date: "Just now", method, isNew: true };
+      if (!Number.isFinite(amount) || amount <= 0)
+        throw new Error("Enter a positive, finite payment amount");
+      const tx: Transaction = {
+        id: crypto.randomUUID(),
+        merchantId,
+        amount: Math.round(amount * 100) / 100,
+        date: "Just now",
+        occurredOn: DEMO_DATE,
+        method,
+        isNew: true,
+      };
       const before = computeScore(transactions);
       const next = [tx, ...transactions];
       const ev: EarnEvent = {
@@ -141,7 +143,9 @@ export function SnappiProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SnappiContext.Provider value={{ ...value, addPurchase, redeem, reset }}>{children}</SnappiContext.Provider>
+    <SnappiContext.Provider value={{ ...value, addPurchase, redeem, reset }}>
+      {children}
+    </SnappiContext.Provider>
   );
 }
 
