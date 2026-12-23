@@ -27,7 +27,7 @@ We’ve reimagined the banking experience to effortlessly blend your financial h
 
 Ready to see the future of green fintech in action? Try the interactive prototype here:
 
-**👉 [Launch the TerraFi Live Demo](https://esg-banking.lovable.app)**
+**👉 [Launch the TerraFi Live Demo](https://esg-banking.lovable.app)(Only the frontend)**
 
 OR 
 
