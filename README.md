@@ -104,6 +104,8 @@ Open the local URL displayed in the terminal (e.g. http://localhost:8080).
 
 Both terminals must remain running for the ML-powered Smart Swaps functionality to work.
 
+## Read about the Machine Learning and datasets in Docs folder!
+
 ## Built with
 
 - TanStack Start
