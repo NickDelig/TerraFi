@@ -1,0 +1,147 @@
+{
+  "customerId": "DEMO-SYNTHETIC-001",
+  "dataSource": "synthetic_training_partition",
+  "sourceCustomerId": "C02741",
+  "asOfDate": "2026-10-01",
+  "transactionCount": 23,
+  "transactions": [
+    {
+      "merchantId": "ecowear",
+      "amount": 99.0,
+      "occurredOn": "2026-04-05",
+      "method": "Snappi Pay Later"
+    },
+    {
+      "merchantId": "public",
+      "amount": 69.56,
+      "occurredOn": "2026-04-08",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "greenpower",
+      "amount": 71.52,
+      "occurredOn": "2026-04-09",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 54.45,
+      "occurredOn": "2026-04-13",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 139.69,
+      "occurredOn": "2026-04-28",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "public",
+      "amount": 26.89,
+      "occurredOn": "2026-04-30",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "fastfashion",
+      "amount": 87.96,
+      "occurredOn": "2026-05-13",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "greenbean",
+      "amount": 15.15,
+      "occurredOn": "2026-05-15",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 36.69,
+      "occurredOn": "2026-05-17",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "greenbean",
+      "amount": 12.06,
+      "occurredOn": "2026-05-19",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 68.52,
+      "occurredOn": "2026-05-27",
+      "method": "Snappi Pay Later"
+    },
+    {
+      "merchantId": "greenbean",
+      "amount": 9.33,
+      "occurredOn": "2026-05-31",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "fastfashion",
+      "amount": 81.89,
+      "occurredOn": "2026-06-08",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "greenbean",
+      "amount": 15.78,
+      "occurredOn": "2026-06-10",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 116.73,
+      "occurredOn": "2026-07-01",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "fastfashion",
+      "amount": 90.56,
+      "occurredOn": "2026-07-13",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "public",
+      "amount": 36.64,
+      "occurredOn": "2026-07-13",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "fastfashion",
+      "amount": 74.35,
+      "occurredOn": "2026-08-07",
+      "method": "Snappi Pay Later"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 69.85,
+      "occurredOn": "2026-08-11",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 82.43,
+      "occurredOn": "2026-08-17",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "greenbean",
+      "amount": 20.35,
+      "occurredOn": "2026-08-30",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 51.07,
+      "occurredOn": "2026-09-23",
+      "method": "Snappi Mastercard"
+    },
+    {
+      "merchantId": "ecowear",
+      "amount": 50.59,
+      "occurredOn": "2026-09-28",
+      "method": "Snappi Mastercard"
+    }
+  ]
+}

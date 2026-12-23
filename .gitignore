@@ -30,3 +30,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# Legacy model not used by the current API
+/ml/models/best_random_forest.joblib

@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, useState, useEffect, type ReactNode } from "react";
 import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Sparkles, TrendingDown, TrendingUp, Zap, Shirt, X, ArrowRight } from "lucide-react";
 import { useSnappi } from "@/lib/snappi/store";
@@ -28,6 +28,7 @@ export { projectScore, swapImpact, planFor } from "@/lib/snappi/forecast";
 import { DemoTag, Sheet, catText } from "./ui";
 import { MerchantWhy } from "./MerchantWhy";
 import { cn } from "@/lib/utils";
+import { fetchSmartSwapPredictions, type SmartSwapPrediction } from "@/lib/snappi/ml";
 
 /* Rule-based "AI" layer: forecast + swap suggestions. All values are simulated demo data,
  * and every score is calculated with the same central computeScore() as the dashboard. */
@@ -384,12 +385,21 @@ function SwapBody({ s }: { s: Swap }) {
   );
 }
 
-function SwapCard({ s }: { s: Swap }) {
+function SwapCard({
+  s,
+  prediction,
+  predictionLoading,
+}: {
+  s: Swap;
+  prediction?: SmartSwapPrediction;
+  predictionLoading: boolean;
+}) {
   const { applied, applySwap, undoSwap } = useAi();
   const done = applied.includes(s.id);
   const I = s.icon;
   const from = merchantById(s.fromId);
   const fc = esgCategory(from.esg);
+
   return (
     <div className="relative w-[85%] shrink-0 snap-center overflow-hidden rounded-2xl border border-border bg-card/70 p-4 backdrop-blur-xl">
       <div className="flex items-center justify-between">
@@ -405,8 +415,41 @@ function SwapCard({ s }: { s: Swap }) {
           {fc} ESG
         </span>
       </div>
+
       <SwapBody s={s} />
       <MerchantWhy merchantId={s.toId} className="mt-2" />
+
+      {/* Machine Learning Prediction */}
+      <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+            ML Acceptance Prediction
+          </span>
+
+          {predictionLoading ? (
+            <span className="text-xs text-muted-foreground">Loading...</span>
+          ) : prediction ? (
+            <span className="text-lg font-bold tabular-nums text-primary-glow">
+              {(prediction.acceptance_probability * 100).toFixed(1)}%
+            </span>
+          ) : (
+            <span className="text-xs text-muted-foreground">Unavailable</span>
+          )}
+        </div>
+
+        {prediction && (
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {prediction.predicted_acceptance
+              ? "The model predicts this customer is likely to accept."
+              : "The model predicts this customer is less likely to accept."}
+          </p>
+        )}
+
+        <p className="mt-1 text-[9px] text-muted-foreground">
+          Experimental model · Synthetic demo customer
+        </p>
+      </div>
+
       <Button
         variant="ghost"
         onClick={() => (done ? undoSwap(s.id) : applySwap(s.id))}
@@ -419,6 +462,7 @@ function SwapCard({ s }: { s: Swap }) {
       >
         {done ? "✓ Preference saved · Undo" : "Save to Forecast"}
       </Button>
+
       <p className="mt-1.5 text-center text-[10px] text-muted-foreground">
         Forecast only · not a purchase · no points awarded
       </p>
@@ -427,6 +471,32 @@ function SwapCard({ s }: { s: Swap }) {
 }
 
 export function SmartSwaps() {
+  const [predictions, setPredictions] = useState<SmartSwapPrediction[]>([]);
+  const [predictionLoading, setPredictionLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    fetchSmartSwapPredictions()
+      .then((result) => {
+        if (active) {
+          setPredictions(result.predictions);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error("Could not load ML predictions:", error);
+      })
+      .finally(() => {
+        if (active) {
+          setPredictionLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <>
       <div className="mb-3 mt-7 flex items-center justify-between">
@@ -436,9 +506,15 @@ export function SmartSwaps() {
         </h2>
         <DemoTag />
       </div>
+
       <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto no-scrollbar px-4">
         {SWAPS.map((s) => (
-          <SwapCard key={s.id} s={s} />
+          <SwapCard
+            key={s.id}
+            s={s}
+            prediction={predictions.find((p) => p.swap_id === s.id)}
+            predictionLoading={predictionLoading}
+          />
         ))}
       </div>
     </>

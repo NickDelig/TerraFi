@@ -1,0 +1,11 @@
+{
+    "selected_model": "Logistic Regression",
+    "selection_metric": "ROC-AUC",
+    "validation_roc_auc": 0.90610210547898,
+    "validation_pr_auc": 0.8253709204462344,
+    "selected_f1_threshold": 0.37000000000000005,
+    "validation_f1": 0.7583965330444203,
+    "validation_accuracy_at_best_f1_threshold": 0.8546666666666667,
+    "random_state": 42,
+    "test_data_used_for_selection": false
+}
