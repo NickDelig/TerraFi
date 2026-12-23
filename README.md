@@ -27,11 +27,11 @@ We’ve reimagined the banking experience to effortlessly blend your financial h
 
 Ready to see the future of green fintech in action? Try the interactive prototype here:
 
-**👉 [Launch the TerraFi Live Demo](https://esg-banking.lovable.app) (Only the frontend--no ml)**
+**👉 [Launch the TerraFi Live Demo](https://esg-banking.lovable.app) (Only the frontend--no ML)**
 
 OR 
 
-## 💻 Run Locally
+## 💻 Run Locally with ML intergration
 
 ### Prerequisites
 - Node.js and npm
