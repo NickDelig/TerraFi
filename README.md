@@ -96,6 +96,7 @@ The API will be available at:
 From the project directory, run:
 
 ```bash
+cd TerraFi
 npm run dev
 ```
 
