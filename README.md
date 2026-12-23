@@ -30,14 +30,78 @@ Ready to see the future of green fintech in action? Try the interactive prototyp
 **👉 [Launch the TerraFi Live Demo](https://esg-banking.lovable.app)**
 
 OR 
-run it locally
 
-```sh
+## 💻 Run Locally
+
+### Prerequisites
+- Node.js and npm
+- Python 3.12
+- Git
+
+### 1. Clone the repository
+
+```bash
 git clone https://github.com/NickDelig/TerraFi.git
 cd TerraFi
-npm i
+```
+
+### 2. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 3. Set up the Python environment
+
+```bash
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Git Bash (Windows):**
+```bash
+source .venv/Scripts/activate
+```
+
+**PowerShell (Windows):**
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install backend dependencies:
+
+```bash
+python -m pip install -r api/requirements.txt
+```
+
+### 4. Start the application
+
+TerraFi requires two terminal sessions when running locally.
+
+**Terminal 1 — FastAPI backend**
+
+Activate the Python virtual environment and run:
+
+```bash
+python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The API will be available at:
+- API: http://127.0.0.1:8000
+- Interactive API documentation: http://127.0.0.1:8000/docs
+
+**Terminal 2 — React frontend**
+
+From the project directory, run:
+
+```bash
 npm run dev
 ```
+
+Open the local URL displayed in the terminal (e.g. http://localhost:8080).
+
+Both terminals must remain running for the ML-powered Smart Swaps functionality to work.
 
 ## Built with
 
